@@ -1,0 +1,350 @@
+@charset "utf-8";
+@import url('https://webfontbox.github.io/Arita/font.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* common */
+section {
+    height: 100vh;
+}
+section .inner_box {
+    max-width: 1366px;
+    margin: 0 auto;
+}
+section h2 {
+    font-family: "Open Sans", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #282828;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.title {
+    position: relative;
+    font-size: 44px;
+    font-family: 'Arita buri';
+    font-weight: 300;
+    margin-bottom: 100px;
+}
+.title::after {
+    position: absolute;
+    background: #fff;
+    content: '';
+}
+.text {
+    color: rgba(35, 31, 32, 0.7);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 60px;
+}
+.btn {
+    position: relative;
+    display: inline-block;
+    width: 180px;
+    height: 50px;
+    border: 1px solid black;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 50px;    
+    text-transform: uppercase;    
+}
+.btn::after {
+    position: absolute;
+    top: 0; left: 0; 
+    width: 0; height: 100%;
+    background: #fff;
+    transition: all 0.3s;
+    content: '';
+}
+.btn span {
+    position: relative;
+    z-index: 2;
+}
+.btn:hover::after {
+    width: 100%;
+}
+.btn:hover span {
+    color: #282828
+}
+
+
+/* header */
+header {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; 
+    height: 100px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+header > h1 > a {
+    display: block;
+    width: 180px; height: 50px;
+    background: url(../img/logo_white.svg) no-repeat center/contain;
+}
+header .util_nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+header .util_nav > a {
+    color: #fff;
+    font-size: 18px;
+}
+header .util_nav .btnMobile {
+    font-size: 32px;
+    line-height: 0;
+}
+
+/* mainVisual */
+#mainVisual {
+    background: url(../img/bg_brand.jpg) no-repeat center / cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#mainVisual .mainTitleArea {
+    width: 40%;
+    color: #fff;
+    text-align: center;
+}
+#mainVisual .mainTitleArea .title::after {
+    width: 1px; height: 60px;
+    bottom: -80px; left: 50%;
+    transform: translateX(-50%);
+}
+.mainTitleArea .text {
+    color: #fff;
+    margin-bottom: 40px;
+}
+.mainTitleArea .text > span {
+    display: block;
+    margin-bottom: 6px;
+}
+.mainTitleArea .btnGoBrand {
+    border-color: white;
+    color: #fff;
+}
+
+
+/* menuStory */
+#menuStory .inner_box {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+#menuStory h2 {
+    text-align: center;
+}
+#menuStory .menuList {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 60px
+}
+#menuStory .menuList li {
+    position: relative;
+    flex: 1;
+    height: 500px;
+    background: url(../img/img_stroy1.jpg) no-repeat center/cover;
+    transition: all 0.3s;
+}
+#menuStory .menuList li > a {
+    position: relative;
+    display: block;
+    width: 100%; height: 100%;
+}
+#menuStory .menuList li.menuPic02 {
+    background-image: url(../img/img_stroy2.jpg);
+}
+#menuStory .menuList li.menuPic03 {
+    background-image: url(../img/img_stroy3.jpg);
+}
+.menuList .desc {
+    position: absolute;
+    bottom: 50px; left: 30px;
+    color: #fff;
+    font-size: 24px;
+    font-family: 'Arita buri';
+    font-weight: 500;
+    transition: all 0.4s;
+}
+.menuList .desc > span {display: block;}
+.menuList .btnMore > span {
+    position: absolute;
+    bottom: 50px; left: 30px;
+    width: 32px; height: 1px;
+    background: transparent;
+    transition: all 0.2s;
+}
+.menuList .btnMore > span + span {
+    transform: rotate(90deg);
+}
+
+/* li hover effect */
+.menuList li:hover {
+    box-shadow: 15px 20px 40px rgba(0,0,0,0.25);
+}
+.menuList li > a::before {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5));
+    opacity: 0;
+    transition: all 0.4s;
+    content: '';
+}
+.menuList li:hover a::before {
+    opacity: 1;
+}
+.menuList li:hover .desc {
+    bottom: 90px;
+}
+.menuList li:hover .btnMore > span {
+    background: #fff;
+}
+
+/* 5 hours a day */
+#day {
+    display: flex;
+    justify-content: space-between;
+}
+#day > div {
+    width: 50%;
+    height: 100%;
+    background: #fff;
+}
+#day .dayPic {
+    background: url(../img/img_5h.jpg) no-repeat center/cover;
+}
+#day .dayText {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-left: 15%;
+    box-sizing: border-box;
+    background: #f0dfc3;
+}
+#day .dayText .title::after {
+    position: absolute;
+    bottom: -50px; left: 0;
+    width: 60px; height: 1px;
+    background: #282828;
+    content: '';
+}
+#day > div span {
+    display: block;
+    margin-bottom: 5px;    
+}
+#day .btn.btnMenu:hover::after {
+    background: #282828;
+}
+#day .btn.btnMenu:hover span {
+    color: #fff;
+}
+
+/* withyou */
+#withyou {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between ;
+    align-items: center;
+}
+#withyou > div {
+    width: 50%;
+    height: 100%;
+    display: flex;   
+}
+#withyou > .withyouPic {
+    height: 100%;
+    background: url(../img/bg_store2.png) no-repeat center;
+}
+#withyou > .withyouPic > div {
+    width: 85%;
+    display: flex;
+    flex-wrap: wrap;    
+    align-content: center;    
+}
+
+#withyou > .withyouPic > div > div {
+    text-align: center;
+    width: 50%;
+}
+#withyou > .withyouPic > div  img {
+    width: 100%;
+}
+
+#withyou > .withyouText {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    background: url(../img/bg_store.png) no-repeat center top;    
+    padding: 0 300px;
+    box-sizing: border-box;
+}
+#withyou > .withyouText > .title::after {
+    position: absolute;
+    bottom: -50px; left: 0;
+    width: 60px; height: 1px;
+    background: #282828;
+    content: '';
+}
+#withyou > .withyouText span {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* dim */
+.dim {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(40, 40, 40, 0.85);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    display: none;
+}
+.dim.on {
+    display: flex;
+}
+.dim .allMenu {
+    width: 1366px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+.dim .allMenu > ul {
+    flex: 1;
+    text-align: center;
+}
+.dim .allMenu .menutitle {
+    font-family: 'Arita buri';
+    font-size: 20px;
+    font-weight: 500;
+    color: #d6c3ab;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #d6c3ab;
+}
+.dim .allMenu li+li {
+    padding-top: 30px;
+    color: #fff;
+}
+.dim .allMenu li+li:hover a {
+    text-decoration: underline;
+}
+.dim .btnClose {
+    position: absolute;
+    top: 80px; right: 80px;
+    font-size: 36px;
+    color: #fff;
+}
